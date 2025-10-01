@@ -43,6 +43,7 @@
               <h1 class="mb-3">Le offerte della [[*{name}]]</h1>
               <div class="py-1">
                 <a
+                  sec:authorize="hasAuthority('ADMIN')"
                   th:href="@{|/pizzas/${pizza.id}/offers|}"
                   class="btn btn-primary"
                   >Aggiungi una nuova offerta</a
@@ -72,6 +73,7 @@
                     <td th:text="*{percentage} + '%'"></td>
                     <td>
                       <a
+                        sec:authorize="hasAuthority('ADMIN')"
                         class="btn btn-success"
                         th:href="@{|/offers/edit/${offer.id}|}"
                       >
@@ -87,6 +89,7 @@
                       <i class="fa fa-trash"></i>
                     </button> -->
                         <button
+                          sec:authorize="hasAuthority('ADMIN')"
                           type="button"
                           class="btn btn-danger"
                           data-bs-toggle="modal"
